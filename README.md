@@ -1,3 +1,37 @@
+# Algorithm Generator + API Booster
+
+Quick-start service that generates algorithm ideas and ships with a zero-dependency API booster (retries, backoff, concurrency, rate limiting, caching, circuit breaker). Includes a simple UI with a button to trigger generation.
+
+## Run
+
+```bash
+npm start
+# open http://localhost:3000
+```
+
+## Dev
+
+```bash
+npm run dev
+```
+
+## Test
+
+```bash
+npm test
+```
+
+## Endpoints
+
+- `GET /api/health`: health check
+- `POST /api/generate`: body `{ prompt: string, count?: number }`
+
+## Notes
+- No external runtime deps required. Uses Node 18+ global `fetch` and a minimal in-memory queue/cache.
+- The UI is served from `public/index.html`.
+
+---
+
 # Hacking resources and cheat sheets
 <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
 [![All Contributors](https://img.shields.io/badge/all_contributors-0-orange.svg?style=flat-square)](#contributors-)

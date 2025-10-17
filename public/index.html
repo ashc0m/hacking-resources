@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Algorithm Generator</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; margin: 0; padding: 2rem; line-height: 1.5; }
+      .container { max-width: 920px; margin: 0 auto; }
+      .card { border: 1px solid #5553; border-radius: 12px; padding: 1rem; background: #fff1; backdrop-filter: blur(6px); }
+      .row { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+      input, button, select, textarea { font: inherit; padding: .5rem .75rem; border-radius: .5rem; border: 1px solid #5555; background: #fff; color: inherit; }
+      button.primary { background: #3b82f6; color: #fff; border: none; }
+      ul { padding-left: 1.25rem; }
+      .muted { opacity: .7; }
+      .ideas { margin-top: 1rem; }
+      pre { white-space: pre-wrap; word-break: break-word; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Algorithm Generator</h1>
+      <p class="muted">Type a prompt, click the button, get algorithm ideas. Backed by API Booster (retries, backoff, rate limiting, caching, circuit breaker).</p>
+      <div class="card">
+        <div class="row">
+          <input id="prompt" placeholder="e.g. route planning for EVs" size="40" />
+          <label>
+            Count
+            <select id="count">
+              <option>5</option>
+              <option>10</option>
+              <option>15</option>
+            </select>
+          </label>
+          <button id="go" class="primary">Generate</button>
+        </div>
+        <div class="ideas" id="ideas"></div>
+        <details style="margin-top:1rem">
+          <summary>Raw response</summary>
+          <pre id="raw"></pre>
+        </details>
+      </div>
+    </div>
+    <script>
+      const $ = (sel) => document.querySelector(sel);
+      const go = $('#go');
+      const ideas = $('#ideas');
+      const raw = $('#raw');
+
+      async function generate() {
+        go.disabled = true; go.textContent = 'Generating…';
+        ideas.innerHTML = ''; raw.textContent = '';
+        try {
+          const res = await fetch('/api/generate', {
+            method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ prompt: $('#prompt').value, count: Number($('#count').value) })
+          });
+          const data = await res.json();
+          raw.textContent = JSON.stringify(data, null, 2);
+          const list = document.createElement('ul');
+          (data.ideas || []).forEach((i) => {
+            const li = document.createElement('li');
+            li.textContent = i;
+            list.appendChild(li);
+          });
+          ideas.appendChild(list);
+        } catch (e) {
+          ideas.textContent = 'Error: ' + (e && e.message ? e.message : e);
+        } finally {
+          go.disabled = false; go.textContent = 'Generate';
+        }
+      }
+
+      go.addEventListener('click', generate);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) generate();
+      });
+    </script>
+  </body>
+</html>
