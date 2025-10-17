@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Algorithm Pack Generator</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Algorithm Pack Generator</h1>
+      <form id="gen-form">
+        <label>
+          Keyword
+          <input type="text" id="keyword" placeholder="e.g., graph" />
+        </label>
+        <label>
+          Count
+          <input type="number" id="count" min="1" max="20" value="3" />
+        </label>
+        <label>
+          Boost
+          <input type="number" id="boost" min="1" max="5" value="2" />
+        </label>
+        <label class="row">
+          <input type="checkbox" id="stream" />
+          <span>Stream results</span>
+        </label>
+        <button type="submit">Generate</button>
+      </form>
+
+      <section id="results"></section>
+    </main>
+    <script src="/assets/app.js" type="module"></script>
+  </body>
+</html>
